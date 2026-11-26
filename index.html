@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KRISHNA KANT DWIVEDI — Developer Portfolio</title>
+
+    <!-- Google Fonts: Montserrat (800/900) for Heavy Metallic Display + Inter for Minimal Editorial UI -->
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@700;800;900&display=swap"
+        rel="stylesheet">
+
+        
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Montserrat', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#060606',
+                        charcoal: '#141414',
+                        silver: '#d4d4d4',
+                    }
+                }
+            }
+        }
+    </script>
+
+
+    <style>
+        /* Base Dark Editorial Styling */
+        :root {
+            --bg-radial: radial-gradient(circle at 50% 44%, #222222 0%, #0d0d0d 55%, #030303 100%);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        html,
+        body {
+            background-color: #040404;
+            color: #f5f5f5;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            width: 100%;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Hero Stage Radial Gradient matching reference video */
+        .hero-stage {
+            background: var(--bg-radial);
+            position: relative;
+            min-height: 100vh;
+            min-height: 100dvh;
+        }
+
+        @media (max-width: 767px) {
+            :root {
+                --bg-radial: radial-gradient(circle at 50% 38%, #242424 0%, #0d0d0d 54%, #030303 100%);
+            }
+        }
+
+        /* Smoothly glide down once KRISHNAKANT finishes and morphs into PORTFOLIO */
+        .hero-center {
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translateY(0);
+        }
+
+        .hero-center.shifted-down {
+            transform: translateY(20vh);
+        }
+
+        /* Subtle Film Grain / Studio Vignette Overlay */
+        .studio-vignette {
+            background: radial-gradient(circle at center, transparent 35%, rgba(0, 0, 0, 0.78) 100%);
+            pointer-events: none;
+        }
+
+        /* Giant Metallic Chrome Gradient Text (KRISHNAKANT -> PORTFOLIO) */
+        .metallic-headline {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 0.92;
+            background: linear-gradient(180deg, #ffffff 0%, #e5e5e5 48%, #8a8a8a 88%, #525252 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 14px 34px rgba(0, 0, 0, 0.85));
+            user-select: none;
+        }
+
+        /* Section Metallic Sub-Headings */
+        .metallic-section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            background: linear-gradient(180deg, #ffffff 0%, #a3a3a3 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            word-break: break-word;
+        }
+
+        /* Intro Stage Canvas (Dot & Pendulum Sweep) */
+        #intro-vector-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 30;
+        }
+
+        /* Particle Portrait Canvas */
+        #portrait-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 15;
+        }
+
+        /* Smooth Fade & Slide Utilities for Intro Choreography */
+        .choreo-hidden {
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+        }
+
+        #kinetic-headline {
+            /* Compact size during intro so "KRISHNA KANT" fits cleanly on mobile & laptop */
+            font-size: clamp(1.65rem, 7.6vw, 6.8rem);
+            letter-spacing: clamp(0.01em, 0.35vw, 0.08em);
+            line-height: 0.95;
+            max-width: 96vw;
+            text-align: center;
+            white-space: nowrap;
+            transition: font-size 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                letter-spacing 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        #kinetic-headline.is-portfolio {
+            /* Larger, bold display size once morphed into "PORTFOLIO" */
+            font-size: clamp(2.55rem, 12.2vw, 10.5rem);
+            letter-spacing: clamp(0.02em, 0.45vw, 0.09em);
+        }
+
+        .choreo-visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Editorial Hairline Divider */
+        .hairline-divider {
+            height: 1px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.16) 50%, rgba(255, 255, 255, 0.03) 100%);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #2a2a2a;
+            border-radius: 9999px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4a4a4a;
+        }
+
+        /* Project Row Hover Transition */
+        .project-row {
+            transition: background-color 0.35s ease, padding-left 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @media (hover: hover) {
+            .project-row:hover {
+                background-color: rgba(255, 255, 255, 0.03);
+                padding-left: 0.75rem;
+            }
+        }
+    </style>
+</head>
+
+<body class="selection:bg-white selection:text-black">
+
+    <!-- =====================================================================
+       HERO & CINEMATIC INTRO STAGE (100dvh)
+       ===================================================================== -->
+    <section id="home" class="hero-stage w-full flex flex-col justify-between overflow-hidden relative">
+
+        <!-- Radial Studio Vignette -->
+        <div class="studio-vignette absolute inset-0 z-20"></div>
+
+        <!-- Step 1 Canvas: Bouncing Dot & Rotating Pendulum Sweep -->
+        <canvas id="intro-vector-canvas"></canvas>
+
+        <!-- Step 4 Canvas: Interactive Monochrome Halftone Particle Portrait -->
+        <canvas id="portrait-canvas"></canvas>
+
+        <!-- Top Minimal Navigation Bar (Fades in after PORTFOLIO morph) -->
+        <header id="top-nav"
+            class="choreo-hidden relative z-40 w-full max-w-7xl mx-auto px-4 sm:px-8 md:px-12 pt-5 sm:pt-7 pb-3 sm:pb-4 flex items-center justify-between gap-2">
+            <!-- Brand Signature -->
+            <a href="#home"
+                class="font-display font-extrabold text-[10px] sm:text-xs tracking-[0.16em] sm:tracking-[0.22em] text-white uppercase hover:opacity-80 transition truncate">
+                KRISHNA KANT DWIVEDI
+            </a>
+
+            <!-- Desktop Uppercase Nav Links -->
+            <nav
+                class="hidden md:flex items-center space-x-7 text-[10px] font-medium tracking-[0.2em] text-neutral-400 uppercase">
+                <a href="#home" class="text-white hover:text-white transition">HOME</a>
+                <a href="#about" class="hover:text-white transition">ABOUT</a>
+                <a href="#services" class="hover:text-white transition">SERVICES</a>
+                <a href="#projects" class="hover:text-white transition">PROJECTS</a>
+                <a href="#stack" class="hover:text-white transition">STACK</a>
+                <a href="#contact" class="hover:text-white transition">CONTACT</a>
+            </nav>
+
+            <!-- Mobile Quick Controls (Menu + Contact) -->
+            <div class="flex md:hidden items-center space-x-2 shrink-0">
+                <a href="#contact"
+                    class="text-[9px] font-semibold tracking-[0.18em] text-neutral-200 uppercase border border-white/15 bg-white/[0.04] px-2.5 py-1.5 rounded-full">
+                    CONTACT
+                </a>
+                <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu"
+                    class="p-1.5 rounded-full border border-white/15 bg-white/[0.04] text-neutral-200 hover:text-white transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Mobile Slide-Down Navigation Drawer -->
+        <div id="mobile-nav-drawer"
+            class="hidden md:hidden fixed inset-x-4 top-16 z-50 rounded-2xl bg-neutral-950/95 border border-white/15 backdrop-blur-xl p-5 shadow-2xl">
+            <nav class="flex flex-col space-y-3.5 text-xs font-semibold tracking-[0.22em] text-neutral-300 uppercase">
+                <a href="#home" class="mobile-nav-link text-white py-1">HOME</a>
+                <a href="#about" class="mobile-nav-link hover:text-white py-1">ABOUT</a>
+                <a href="#projects" class="mobile-nav-link hover:text-white py-1">PROJECTS</a>
+                <a href="#services" class="mobile-nav-link hover:text-white py-1">SERVICES</a>
+                <a href="#stack" class="mobile-nav-link hover:text-white py-1">STACK</a>
+                <a href="#contact" class="mobile-nav-link text-white pt-2 border-t border-white/10">CONTACT ↗</a>
+            </nav>
+        </div>
+
+        <!-- Center Stage Typography + Portrait Composition -->
+        <div class="relative z-20 flex-1 flex flex-col items-center justify-center px-3 sm:px-8 select-none">
+
+            <div class="relative w-full max-w-6xl mx-auto flex flex-col items-center justify-center">
+
+                <!-- Main Kinetic Typography Container -->
+                <div id="headline-wrapper" class="opacity-0 transition-opacity duration-500 text-center w-full">
+                    <h1 id="kinetic-headline"
+                        class="metallic-headline uppercase tracking-tighter leading-none whitespace-nowrap mx-auto">
+                        KRISHNA KANT
+                    </h1>
+                </div>
+
+                <!-- Subtitle & Contact Micro-Row (Appears directly beneath PORTFOLIO) -->
+                <div id="hero-subrow"
+                    class="choreo-hidden w-full max-w-[94%] sm:max-w-[86%] md:max-w-[82%] flex flex-col sm:flex-row items-center justify-between gap-2 mt-3 sm:mt-4 px-1 text-center sm:text-left">
+                    <!-- Left Role Label -->
+                    <div
+                        class="flex flex-wrap items-center justify-center sm:justify-start gap-x-1.5 text-xs sm:text-sm md:text-base tracking-wide">
+                        <span class="font-semibold text-white">React Native</span>
+                        <span class="text-neutral-400 font-light">&amp; Full-Stack Developer</span>
+                    </div>
+
+                    <!-- Right Minimal Contact Link -->
+                    <a href="#contact"
+                        class="hidden sm:inline-flex group items-center space-x-1.5 text-xs sm:text-sm text-neutral-300 hover:text-white transition font-normal">
+                        <span>Contact</span>
+                        <span
+                            class="inline-block transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 text-neutral-400 group-hover:text-white">↗</span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Bottom Controls Bar: Replay Intro + Scroll Cue -->
+        <div id="hero-footer-bar"
+            class="choreo-hidden relative z-30 w-full max-w-7xl mx-auto px-4 sm:px-8 md:px-12 pb-5 sm:pb-6 pt-2 flex items-center justify-between gap-3">
+
+            <!-- Left Interactive Studio Controls -->
+            <div class="flex items-center space-x-2.5">
+                <button id="replay-intro-btn" type="button"
+                    class="inline-flex items-center space-x-1.5 px-3 sm:px-3.5 py-2 rounded-full bg-white/[0.05] hover:bg-white/[0.12] border border-white/10 text-[11px] font-medium tracking-wider text-neutral-300 hover:text-white transition backdrop-blur-md">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+                    </svg>
+                    <span>Replay Intro</span>
+                </button>
+            </div>
+
+            <!-- Right Subtle Scroll Cue (Visible on both Mobile & Desktop) -->
+            <a href="#about"
+                class="inline-flex items-center space-x-1.5 sm:space-x-2 text-[9px] sm:text-[10px] tracking-[0.18em] sm:tracking-[0.22em] uppercase text-neutral-400 hover:text-neutral-200 transition">
+                <span>Scroll to Explore</span>
+                <span class="animate-bounce">↓</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+       ABOUT SECTION — EDITORIAL MONOCHROME BIO
+       ===================================================================== -->
+    <section id="about" class="relative py-16 sm:py-28 md:py-32 px-5 sm:px-10 md:px-12 max-w-6xl mx-auto">
+        <div class="hairline-divider w-full mb-12 sm:mb-16"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-16 items-start">
+            <!-- Left Section Label -->
+            <div class="lg:col-span-4">
+                <p class="text-[11px] font-semibold tracking-[0.25em] text-neutral-500 uppercase mb-3">01 / About</p>
+                <h2 class="metallic-section-title text-2xl sm:text-4xl tracking-tight uppercase leading-tight">
+                    Engineering Mobile &amp; Web Systems
+                </h2>
+            </div>
+
+            <!-- Right Editorial Narrative -->
+            <div class="lg:col-span-8 space-y-5 sm:space-y-6">
+                <p class="text-base sm:text-xl md:text-2xl font-light text-neutral-200 leading-relaxed">
+                    I’m <span class="text-white font-medium">Krishna Kant Dwivedi</span>, a React Native &amp;
+                    Full-Stack MERN Developer focused on building high-performance Android applications and scalable web
+                    platforms from zero to production.
+                </p>
+                <p class="text-sm sm:text-base text-neutral-400 leading-relaxed font-normal">
+                    From multi-app agricultural logistics ecosystems with real-time GPS tracking and payment gateways to
+                    automated QR-driven print workflows, I architect clean, reliable software that solves tangible
+                    operational problems.
+                </p>
+
+                <!-- Responsive Metrics Strip (1 col on mobile, 3 cols on sm+) -->
+                <div class="pt-6 grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6 border-t border-white/10">
+                    <div
+                        class="p-4 sm:p-0 rounded-xl bg-white/[0.02] sm:bg-transparent border border-white/[0.06] sm:border-0">
+                        <div class="font-display font-extrabold text-xl sm:text-2xl md:text-3xl text-white">React Native
+                        </div>
+                        <div class="text-xs text-neutral-400 sm:text-neutral-500 mt-1 tracking-wide">CLI &amp; Native
+                            Android</div>
+                    </div>
+                    <div
+                        class="p-4 sm:p-0 rounded-xl bg-white/[0.02] sm:bg-transparent border border-white/[0.06] sm:border-0">
+                        <div class="font-display font-extrabold text-xl sm:text-2xl md:text-3xl text-white">MERN Stack
+                        </div>
+                        <div class="text-xs text-neutral-400 sm:text-neutral-500 mt-1 tracking-wide">End-to-End
+                            Architecture</div>
+                    </div>
+                    <div
+                        class="p-4 sm:p-0 rounded-xl bg-white/[0.02] sm:bg-transparent border border-white/[0.06] sm:border-0">
+                        <div class="font-display font-extrabold text-xl sm:text-2xl md:text-3xl text-white">Production
+                        </div>
+                        <div class="text-xs text-neutral-400 sm:text-neutral-500 mt-1 tracking-wide">Payments, Maps
+                            &amp; Cloud</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+       FEATURED PROJECTS — MINIMALIST EDITORIAL INDEX
+       ===================================================================== -->
+    <section id="projects" class="relative py-16 sm:py-28 px-5 sm:px-10 md:px-12 max-w-6xl mx-auto">
+        <div class="hairline-divider w-full mb-12 sm:mb-16"></div>
+
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 sm:mb-14 gap-4">
+            <div>
+                <p class="text-[11px] font-semibold tracking-[0.25em] text-neutral-500 uppercase mb-3">02 / Selected
+                    Work</p>
+                <h2
+                    class="metallic-section-title text-2xl sm:text-4xl md:text-5xl tracking-tight uppercase leading-tight">
+                    Featured Projects
+                </h2>
+            </div>
+            <p class="text-xs sm:text-sm text-neutral-400 max-w-xs">
+                Real-world mobile apps and full-stack platforms engineered for speed, reliability, and scale.
+            </p>
+        </div>
+
+        <!-- Clean Editorial Project Rows -->
+        <div class="divide-y divide-white/10 border-t border-b border-white/10">
+
+            <!-- Project 01 -->
+            <article
+                class="project-row py-7 sm:py-10 flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6 rounded-xl">
+                <div class="space-y-2.5 max-w-2xl">
+                    <div class="flex items-baseline space-x-3">
+                        <span class="text-xs font-mono text-neutral-500 shrink-0">01</span>
+                        <h3 class="font-display font-bold text-lg sm:text-2xl text-white tracking-tight">
+                            SaiKishan &amp; SaiChalak Ecosystem
+                        </h3>
+                    </div>
+                    <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+                        Dual React Native CLI Android applications paired with a unified Node/Express/MongoDB backend
+                        and Admin Portal for on-demand agricultural machinery booking. Integrated live Google Maps
+                        tracking, Razorpay payments, Firebase Cloud Messaging, and Twilio OTP authentication.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5 sm:gap-2 pt-1.5">
+                        <span
+                            class="text-[10px] sm:text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.05] text-neutral-300">React
+                            Native CLI</span>
+                        <span
+                            class="text-[10px] sm:text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.05] text-neutral-300">Node.js
+                            &amp; MongoDB</span>
+                        <span
+                            class="text-[10px] sm:text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.05] text-neutral-300">Google
+                            Maps SDK</span>
+                        <span
+                            class="text-[10px] sm:text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.05] text-neutral-300">Razorpay
+                            &amp; FCM</span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4 shrink-0 pt-1 md:pt-0">
+                    <a href="#contact"
+                        class="w-full sm:w-auto justify-center inline-flex items-center space-x-2 text-xs font-medium uppercase tracking-widest text-white border border-white/20 hover:bg-white hover:text-black px-5 py-3 rounded-full transition">
+                        <span>Request Demo</span>
+                        <span>↗</span>
+                    </a>
+                </div>
+            </article>
+
+            <!-- Project 02 -->
+            <article
+                class="project-row py-7 sm:py-10 flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6 rounded-xl">
+                <div class="space-y-2.5 max-w-2xl">
+                    <div class="flex items-baseline space-x-3">
+                        <span class="text-xs font-mono text-neutral-500 shrink-0">02</span>
+                        <h3 class="font-display font-bold text-lg sm:text-2xl text-white tracking-tight">
+                            PrintEase — Smart Photocopy &amp; Print SaaS
+                        </h3>
+                    </div>
+                    <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+                        QR-driven document upload and automated print shop workflow platform. Customers scan a counter
+                        QR code, upload PDFs, customize page ranges, duplex/color settings, binding options, and
+                        complete instant online checkout with real-time shopkeeper order queue management.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5 sm:gap-2 pt-1.5">
+                        <span
+                            class="text-[10px] sm:text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.05] text-neutral-300">React
+                            +
+                            Vite</span>
+                        <span
+                            class="text-[10px] sm:text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.05] text-neutral-300">Tailwind
+                            CSS</span>
+                        <span
+                            class="text-[10px] sm:text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.05] text-neutral-300">Express
+                            &amp; MongoDB</span>
+                        <span
+                            class="text-[10px] sm:text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.05] text-neutral-300">QR
+                            Automation</span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4 shrink-0 pt-1 md:pt-0">
+                    <a href="#contact"
+                        class="w-full sm:w-auto justify-center inline-flex items-center space-x-2 text-xs font-medium uppercase tracking-widest text-white border border-white/20 hover:bg-white hover:text-black px-5 py-3 rounded-full transition">
+                        <span>Case Study</span>
+                        <span>↗</span>
+                    </a>
+                </div>
+            </article>
+
+            <!-- Project 03 -->
+            <article
+                class="project-row py-7 sm:py-10 flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6 rounded-xl">
+                <div class="space-y-2.5 max-w-2xl">
+                    <div class="flex items-baseline space-x-3">
+                        <span class="text-xs font-mono text-neutral-500 shrink-0">03</span>
+                        <h3 class="font-display font-bold text-lg sm:text-2xl text-white tracking-tight">
+                            Khana Khajana — Hospitality &amp; Ordering Suite
+                        </h3>
+                    </div>
+                    <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+                        Full-stack hotel management and digital food ordering web platform featuring dynamic menu
+                        management, table/room order routing, billing summaries, and responsive customer ordering
+                        interfaces.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5 sm:gap-2 pt-1.5">
+                        <span
+                            class="text-[10px] sm:text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.05] text-neutral-300">MERN
+                            Stack</span>
+                        <span
+                            class="text-[10px] sm:text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.05] text-neutral-300">REST
+                            APIs</span>
+                        <span
+                            class="text-[10px] sm:text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.05] text-neutral-300">Responsive
+                            UI</span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4 shrink-0 pt-1 md:pt-0">
+                    <a href="#contact"
+                        class="w-full sm:w-auto justify-center inline-flex items-center space-x-2 text-xs font-medium uppercase tracking-widest text-white border border-white/20 hover:bg-white hover:text-black px-5 py-3 rounded-full transition">
+                        <span>Explore</span>
+                        <span>↗</span>
+                    </a>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- =====================================================================
+       SERVICES & TECHNICAL STACK
+       ===================================================================== -->
+    <section id="services" class="relative py-16 sm:py-28 px-5 sm:px-10 md:px-12 max-w-6xl mx-auto">
+        <div class="hairline-divider w-full mb-12 sm:mb-16"></div>
+
+        <div class="mb-10 sm:mb-14">
+            <p class="text-[11px] font-semibold tracking-[0.25em] text-neutral-500 uppercase mb-3">03 / Capabilities</p>
+            <h2 class="metallic-section-title text-2xl sm:text-4xl md:text-5xl tracking-tight uppercase leading-tight">
+                Services &amp; Stack
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-10" id="stack">
+            <!-- Pillar 1 -->
+            <div
+                class="p-5 sm:p-6 rounded-2xl bg-white/[0.02] border border-white/[0.07] hover:border-white/20 transition">
+                <div class="text-xs font-mono text-neutral-500 mb-3 sm:mb-4">01 / MOBILE</div>
+                <h3 class="font-display font-bold text-base sm:text-lg text-white mb-2.5 sm:mb-3">React Native App
+                    Development</h3>
+                <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed mb-4 sm:mb-5">
+                    Production-grade Android apps built with React Native CLI, native Gradle/Kotlin bridging, background
+                    geolocation, push notifications, and smooth 60fps UI.
+                </p>
+                <div class="text-xs text-neutral-300 font-medium">
+                    React Native • Android SDK • Maps • FCM
+                </div>
+            </div>
+
+            <!-- Pillar 2 -->
+            <div
+                class="p-5 sm:p-6 rounded-2xl bg-white/[0.02] border border-white/[0.07] hover:border-white/20 transition">
+                <div class="text-xs font-mono text-neutral-500 mb-3 sm:mb-4">02 / WEB</div>
+                <h3 class="font-display font-bold text-base sm:text-lg text-white mb-2.5 sm:mb-3">Full-Stack MERN
+                    Engineering</h3>
+                <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed mb-4 sm:mb-5">
+                    Modern React &amp; Tailwind CSS frontends backed by secure Node.js, Express, and MongoDB REST APIs
+                    with role-based admin dashboards.
+                </p>
+                <div class="text-xs text-neutral-300 font-medium">
+                    MongoDB • Express • React • Node.js
+                </div>
+            </div>
+
+            <!-- Pillar 3 -->
+            <div
+                class="p-5 sm:p-6 rounded-2xl bg-white/[0.02] border border-white/[0.07] hover:border-white/20 transition">
+                <div class="text-xs font-mono text-neutral-500 mb-3 sm:mb-4">03 / INTEGRATIONS</div>
+                <h3 class="font-display font-bold text-base sm:text-lg text-white mb-2.5 sm:mb-3">Payments, Auth &amp;
+                    Cloud</h3>
+                <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed mb-4 sm:mb-5">
+                    Seamless third-party integrations including Razorpay checkout, Twilio SMS OTP, JWT authentication,
+                    and automated cloud deployments.
+                </p>
+                <div class="text-xs text-neutral-300 font-medium">
+                    Razorpay • Twilio • Firebase • Git / Render
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+       CONTACT SECTION & FOOTER
+       ===================================================================== -->
+    <footer id="contact" class="relative py-16 sm:py-28 md:py-32 px-5 sm:px-10 md:px-12 max-w-6xl mx-auto">
+        <div class="hairline-divider w-full mb-14 sm:mb-20"></div>
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 sm:gap-12">
+            <div class="space-y-4 sm:space-y-5 max-w-2xl">
+                <p class="text-[11px] font-semibold tracking-[0.25em] text-neutral-500 uppercase">04 / Initiate Contact
+                </p>
+                <h2
+                    class="metallic-headline text-3xl sm:text-5xl md:text-6xl lg:text-7xl uppercase tracking-tight leading-tight">
+                    LET'S BUILD TOGETHER
+                </h2>
+                <p class="text-xs sm:text-base text-neutral-400 max-w-lg leading-relaxed">
+                    Available for freelance React Native apps, full-stack MERN platforms, and technical collaborations.
+                </p>
+            </div>
+
+            <!-- Direct Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
+                <button id="copy-email-btn" type="button"
+                    class="px-6 py-4 rounded-full bg-white text-black font-display font-bold text-xs uppercase tracking-widest hover:bg-neutral-200 transition flex items-center justify-center space-x-2">
+                    <span id="copy-email-label">Copy Email Address</span>
+                    <span>↗</span>
+                </button>
+
+                <a href="https://github.com/Krishnakantdwivedi2006/" target="_blank" rel="noopener noreferrer"
+                    class="px-6 py-4 rounded-full border border-white/20 text-white font-display font-bold text-xs uppercase tracking-widest hover:bg-white/10 transition text-center">
+                    GitHub ↗
+                </a>
+
+                <a href="https://linkedin.com/in/krishnakant-dwivedi-b02714338" target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-6 py-4 rounded-full border border-white/20 text-white font-display font-bold text-xs uppercase tracking-widest hover:bg-white/10 transition text-center">
+                    LinkedIn ↗
+                </a>
+            </div>
+        </div>
+
+        <!-- Toast Notification for Copy Feedback -->
+        <div id="toast-banner"
+            class="fixed bottom-5 inset-x-4 sm:inset-x-auto sm:right-6 z-50 px-5 py-3 rounded-full bg-white text-black text-xs font-semibold tracking-wide shadow-2xl opacity-0 translate-y-4 pointer-events-none transition-all duration-300 text-center">
+            Email copied to clipboard!
+        </div>
+
+        <!-- Bottom Copyright Bar -->
+        <div
+            class="mt-14 sm:mt-20 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-500 gap-3 text-center sm:text-left">
+            <div>© 2026 KRISHNA KANT DWIVEDI. All rights reserved.</div>
+            <div class="tracking-widest uppercase text-[10px]">Crafted for GitHub Pages</div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+       JAVASCRIPT ENGINE:
+       1. Exact Intro Vector Animation (Bouncing Dot + Pendulum Sweep)
+       2. Kinetic Typography Reveal (KRISHNAKANT -> PORTFOLIO Character Morph)
+       3. Interactive Monochrome Halftone Particle Portrait (with Photo Upload!)
+       ===================================================================== -->
+   <script>
+        /**
+         * =========================================================================
+         * OPTIONAL HARDCODED PHOTO FOR GITHUB PAGES:
+         * To permanently use your own photo when deploying to GitHub Pages:
+         * 1. Place your portrait photo (e.g., "krishna.png" or "./assets/krishna.png")
+         *    in your repository.
+         * 2. Set CUSTOM_PORTRAIT_URL below!
+         * =========================================================================
+         */
+        const CUSTOM_PORTRAIT_URL = './assets/krishna.png';
+
+        // DOM Elements
+        const introCanvas = document.getElementById('intro-vector-canvas');
+        const introCtx = introCanvas.getContext('2d');
+
+        const portraitCanvas = document.getElementById('portrait-canvas');
+        const portraitCtx = portraitCanvas.getContext('2d');
+
+        const headlineWrapper = document.getElementById('headline-wrapper');
+        const kineticHeadline = document.getElementById('kinetic-headline');
+        const topNav = document.getElementById('top-nav');
+        const heroSubrow = document.getElementById('hero-subrow');
+        const heroFooterBar = document.getElementById('hero-footer-bar');
+
+        const replayIntroBtn = document.getElementById('replay-intro-btn');
+        const copyEmailBtn = document.getElementById('copy-email-btn');
+        const copyEmailLabel = document.getElementById('copy-email-label');
+        const toastBanner = document.getElementById('toast-banner');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+
+        // Global Viewport Sizing (Initialized BEFORE any width/height calculations)
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+        let dpr = Math.min(window.devicePixelRatio || 1, 2);
+        let cachedCustomImg = null;
+
+        function resizeCanvases() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            introCanvas.width = width * dpr;
+            introCanvas.height = height * dpr;
+            introCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            portraitCanvas.width = width * dpr;
+            portraitCanvas.height = height * dpr;
+            portraitCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        resizeCanvases();
+
+        // Mobile Menu Drawer Toggle
+        if (mobileMenuBtn && mobileNavDrawer) {
+            mobileMenuBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                mobileNavDrawer.classList.toggle('hidden');
+            });
+
+            document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+                link.addEventListener('click', () => {
+                    mobileNavDrawer.classList.add('hidden');
+                });
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!mobileNavDrawer.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                    mobileNavDrawer.classList.add('hidden');
+                }
+            });
+        }
+
+        // Replay Intro Button Handler
+        if (replayIntroBtn) {
+            replayIntroBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (mobileNavDrawer) mobileNavDrawer.classList.add('hidden');
+                runIntroSequence();
+            });
+        }
+
+        // =========================================================================
+        // PART 1: EXACT INTRO VECTOR SEQUENCE (DOT BOUNCE + PENDULUM SWEEP)
+        // =========================================================================
+        let introAnimId = null;
+
+        function runIntroSequence() {
+            if (introAnimId) cancelAnimationFrame(introAnimId);
+
+            // Reset UI States cleanly
+            kineticHeadline.classList.remove('is-portfolio');
+            kineticHeadline.textContent = 'KRISHNA KANT';
+
+            headlineWrapper.style.opacity = '0';
+            headlineWrapper.style.transition = 'none';
+            headlineWrapper.style.transform = 'translateY(0) scale(0.96)';
+
+            topNav.className = 'choreo-hidden relative z-40 w-full max-w-7xl mx-auto px-4 sm:px-8 md:px-12 pt-5 sm:pt-7 pb-3 sm:pb-4 flex items-center justify-between gap-2';
+
+            heroSubrow.className = 'choreo-hidden w-full max-w-[94%] sm:max-w-[86%] md:max-w-[82%] flex flex-col sm:flex-row items-center justify-between gap-2 mt-3 sm:mt-4 px-1 text-center sm:text-left';
+            heroSubrow.style.transition = 'none';
+            heroSubrow.style.transform = 'translateY(0)';
+
+            heroFooterBar.className = 'choreo-hidden relative z-30 w-full max-w-7xl mx-auto px-4 sm:px-8 md:px-12 pb-5 sm:pb-6 pt-2 flex items-center justify-between gap-3';
+
+            // Scatter portrait particles initially
+            scatterParticles();
+
+            const startTime = performance.now();
+
+            const T_DOT_BOUNCE = 1150;     // Top drop + two decaying bounces
+            const T_PENDULUM_GROW = 1450;
+            const T_PENDULUM_SWEEP = 2050;
+            const T_NAME_HOLD = 3050;
+            const T_MORPH_END = 3850;
+
+            let nameRevealed = false;
+            let morphStarted = false;
+            let portfolioRevealed = false;
+
+            function animateIntro(now) {
+                const elapsed = now - startTime;
+                introCtx.clearRect(0, 0, width, height);
+
+                const cx = width / 2;
+                const cy = height / 2;
+                const scaleFactor = Math.min(width, height) / 800;
+                const dotRadius = Math.max(6, 9 * scaleFactor);
+                const barLength = Math.max(46, 68 * scaleFactor);
+                const barWidth = Math.max(10, 14 * scaleFactor);
+
+                if (elapsed < T_DOT_BOUNCE) {
+                    // Phase 1: Drop from above + two decaying bounces with subtle squash & stretch
+                    const p = elapsed / T_DOT_BOUNCE;
+                    const startY = -dotRadius * 4;
+                    let dotY = cy;
+                    let scaleX = 1;
+                    let scaleY = 1;
+
+                    if (p < 0.42) {
+                        const t = p / 0.42;
+                        dotY = startY + (cy - startY) * (t * t);
+                        scaleX = 1 - 0.1 * t;
+                        scaleY = 1 + 0.14 * t;
+                    } else if (p < 0.76) {
+                        const t = (p - 0.42) / 0.34;
+                        const arch = 4 * t * (1 - t);
+                        dotY = cy - arch * 44;
+
+                        const impact = Math.max(0, 1 - t * 5);
+                        scaleX = 1 + 0.24 * impact;
+                        scaleY = 1 - 0.22 * impact;
+                    } else {
+                        const t = (p - 0.76) / 0.24;
+                        const arch = 4 * t * (1 - t);
+                        dotY = cy - arch * 16;
+
+                        const impact = Math.max(0, 1 - t * 4);
+                        scaleX = 1 + 0.12 * impact;
+                        scaleY = 1 - 0.1 * impact;
+                    }
+
+                    introCtx.save();
+                    introCtx.translate(cx, dotY);
+                    introCtx.scale(scaleX, scaleY);
+                    drawGlowingDot(introCtx, 0, 0, dotRadius, Math.min(1, p * 3.5));
+                    introCtx.restore();
+
+                } else if (elapsed < T_PENDULUM_GROW) {
+                    const p = (elapsed - T_DOT_BOUNCE) / (T_PENDULUM_GROW - T_DOT_BOUNCE);
+                    const ease = 1 - Math.pow(1 - p, 3);
+
+                    const dotY = cy + ease * (barLength * 0.48);
+                    drawGlowingDot(introCtx, cx, dotY, dotRadius, 1);
+
+                    introCtx.save();
+                    introCtx.translate(cx, dotY - dotRadius * 1.6);
+                    introCtx.rotate(0.28);
+                    introCtx.fillStyle = '#ffffff';
+                    introCtx.shadowColor = 'rgba(255,255,255,0.75)';
+                    introCtx.shadowBlur = 18;
+                    roundRect(introCtx, -barWidth / 2, -barLength * ease, barWidth, barLength * ease, 3);
+                    introCtx.fill();
+                    introCtx.restore();
+
+                } else if (elapsed < T_PENDULUM_SWEEP) {
+                    const p = (elapsed - T_PENDULUM_GROW) / (T_PENDULUM_SWEEP - T_PENDULUM_GROW);
+                    const ease = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+
+                    const dotY = cy + (barLength * 0.48);
+                    const sweepAngle = 0.28 + ease * Math.PI * 2;
+                    const fadeOut = p > 0.7 ? 1 - ((p - 0.7) / 0.3) : 1;
+
+                    drawGlowingDot(introCtx, cx, dotY, dotRadius, 1);
+
+                    introCtx.save();
+                    introCtx.translate(cx, dotY - dotRadius * 1.6);
+                    introCtx.rotate(sweepAngle);
+                    introCtx.globalAlpha = Math.max(0, fadeOut);
+                    introCtx.fillStyle = '#ffffff';
+                    introCtx.shadowColor = 'rgba(255,255,255,0.7)';
+                    introCtx.shadowBlur = 18;
+                    roundRect(introCtx, -barWidth / 2, -barLength, barWidth, barLength, 3);
+                    introCtx.fill();
+                    introCtx.restore();
+
+                    if (!nameRevealed && p > 0.35) {
+                        nameRevealed = true;
+                        headlineWrapper.style.transition = 'opacity 0.55s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1)';
+                        headlineWrapper.style.opacity = '1';
+                        headlineWrapper.style.transform = 'translateY(0) scale(1)';
+                    }
+
+                } else if (elapsed < T_NAME_HOLD) {
+                    const dotY = cy + (barLength * 0.62);
+                    drawGlowingDot(introCtx, cx, dotY, dotRadius * 0.9, 1);
+
+                } else if (elapsed < T_MORPH_END) {
+                    const p = (elapsed - T_NAME_HOLD) / (T_MORPH_END - T_NAME_HOLD);
+                    const dotY = cy + (barLength * 0.62);
+                    drawGlowingDot(introCtx, cx, dotY, dotRadius * 0.9 * (1 - p), 1 - p);
+
+                    if (!morphStarted) {
+                        morphStarted = true;
+                        morphText(kineticHeadline, 'KRISHNA KANT', 'PORTFOLIO', T_MORPH_END - T_NAME_HOLD);
+                    }
+
+                } else {
+                    introCtx.clearRect(0, 0, width, height);
+                    if (!portfolioRevealed) {
+                        portfolioRevealed = true;
+                        kineticHeadline.textContent = 'PORTFOLIO';
+                        kineticHeadline.classList.add('is-portfolio');
+                        assembleParticles();
+
+                        const shiftY = width < 640 ? '19vh' : '29vh';
+                        requestAnimationFrame(() => {
+                            headlineWrapper.style.transition = 'transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease';
+                            headlineWrapper.style.transform = `translateY(${shiftY}) scale(1)`;
+
+                            heroSubrow.style.transition = 'transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease';
+                            heroSubrow.style.transform = `translateY(${shiftY})`;
+                        });
+
+                        setTimeout(() => {
+                            topNav.classList.remove('choreo-hidden');
+                            topNav.classList.add('choreo-visible');
+                        }, 150);
+
+                        setTimeout(() => {
+                            heroSubrow.classList.remove('choreo-hidden');
+                            heroSubrow.classList.add('choreo-visible');
+                        }, 320);
+
+                        setTimeout(() => {
+                            heroFooterBar.classList.remove('choreo-hidden');
+                            heroFooterBar.classList.add('choreo-visible');
+                        }, 550);
+                    }
+                    return;
+                }
+
+                introAnimId = requestAnimationFrame(animateIntro);
+            }
+
+            introAnimId = requestAnimationFrame(animateIntro);
+        }
+
+        function roundRect(ctx, x, y, w, h, r) {
+            if (h < 0) {
+                y += h;
+                h = Math.abs(h);
+            }
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.lineTo(x + w - r, y);
+            ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+            ctx.lineTo(x + w, y + h - r);
+            ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+            ctx.lineTo(x + r, y + h);
+            ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+            ctx.lineTo(x, y + r);
+            ctx.quadraticCurveTo(x, y, x + r, y);
+            ctx.closePath();
+        }
+
+        function drawGlowingDot(ctx, x, y, r, alpha) {
+            const radius = r * 1.5;
+            if (radius <= 0.1 || alpha <= 0.01) return;
+
+            ctx.save();
+            ctx.globalAlpha = alpha;
+
+            // Natural, restrained glow tightly coupled to the dot
+            const glowRadius = radius * 3.4;
+            const halo = ctx.createRadialGradient(x, y, radius * 0.4, x, y, glowRadius);
+            halo.addColorStop(0, 'rgba(255, 255, 255, 0.34)');
+            halo.addColorStop(0.4, 'rgba(255, 255, 255, 0.12)');
+            halo.addColorStop(0.75, 'rgba(255, 255, 255, 0.025)');
+            halo.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+            ctx.fillStyle = halo;
+            ctx.beginPath();
+            ctx.arc(x, y, glowRadius, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Slightly larger crisp core with subtle shadow
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, Math.PI * 2);
+            ctx.fillStyle = '#ffffff';
+            ctx.shadowColor = 'rgba(255, 255, 255, 0.35)';
+            ctx.shadowBlur = 12;
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+        // Kinetic Character Scramble/Morph ("KRISHNA KANT" -> "PORTFOLIO")
+        function morphText(element, fromStr, toStr, duration) {
+            const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&';
+            const start = performance.now();
+
+            function tick(now) {
+                const progress = Math.min((now - start) / duration, 1);
+                const currentLen = Math.round(fromStr.length + (toStr.length - fromStr.length) * progress);
+                let output = '';
+
+                for (let i = 0; i < currentLen; i++) {
+                    const charThreshold = (i / toStr.length) * 0.78;
+                    if (progress >= charThreshold + 0.22 && i < toStr.length) {
+                        output += toStr[i];
+                    } else if (progress < charThreshold && i < fromStr.length) {
+                        output += fromStr[i];
+                    } else {
+                        output += glyphs[Math.floor(Math.random() * glyphs.length)];
+                    }
+                }
+
+                element.textContent = output;
+                if (progress < 1) {
+                    requestAnimationFrame(tick);
+                } else {
+                    element.textContent = toStr;
+                }
+            }
+
+            requestAnimationFrame(tick);
+        }
+
+        // =========================================================================
+        // PART 2: MONOCHROME HALFTONE PARTICLE PORTRAIT ENGINE
+        // =========================================================================
+        let particles = [];
+        let isAssembled = false;
+        const mouse = { x: -9999, y: -9999, radius: 85 };
+
+        window.addEventListener('mousemove', (e) => {
+            const rect = portraitCanvas.getBoundingClientRect();
+            mouse.x = e.clientX - rect.left;
+            mouse.y = e.clientY - rect.top;
+        });
+
+        window.addEventListener('mouseleave', () => {
+            mouse.x = -9999;
+            mouse.y = -9999;
+        });
+
+        window.addEventListener('touchmove', (e) => {
+            if (e.touches.length > 0) {
+                const rect = portraitCanvas.getBoundingClientRect();
+                mouse.x = e.touches[0].clientX - rect.left;
+                mouse.y = e.touches[0].clientY - rect.top;
+            }
+        }, { passive: true });
+
+        window.addEventListener('touchend', () => {
+            mouse.x = -9999;
+            mouse.y = -9999;
+        });
+
+        function buildDefaultStudioPortrait() {
+            const off = document.createElement('canvas');
+            const size = 340;
+            off.width = size;
+            off.height = size;
+            const ctx = off.getContext('2d');
+
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(0, 0, size, size);
+
+            const cx = size * 0.5;
+
+            const rimGrad = ctx.createRadialGradient(cx, size * 0.42, 20, cx, size * 0.45, 145);
+            rimGrad.addColorStop(0, 'rgba(255,255,255,0.28)');
+            rimGrad.addColorStop(0.6, 'rgba(255,255,255,0.08)');
+            rimGrad.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = rimGrad;
+            ctx.fillRect(0, 0, size, size);
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(size * 0.14, size * 0.98);
+            ctx.quadraticCurveTo(size * 0.18, size * 0.72, size * 0.37, size * 0.67);
+            ctx.lineTo(size * 0.63, size * 0.67);
+            ctx.quadraticCurveTo(size * 0.82, size * 0.72, size * 0.86, size * 0.98);
+            ctx.closePath();
+            const suitGrad = ctx.createLinearGradient(0, size * 0.66, 0, size);
+            suitGrad.addColorStop(0, '#5a5a5a');
+            suitGrad.addColorStop(0.4, '#363636');
+            suitGrad.addColorStop(1, '#141414');
+            ctx.fillStyle = suitGrad;
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.moveTo(cx - 26, size * 0.67);
+            ctx.lineTo(cx, size * 0.92);
+            ctx.lineTo(cx + 26, size * 0.67);
+            ctx.closePath();
+            ctx.fillStyle = '#a8a8a8';
+            ctx.fill();
+
+            ctx.strokeStyle = '#d4d4d4';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(cx - 28, size * 0.67);
+            ctx.lineTo(cx - 6, size * 0.94);
+            ctx.moveTo(cx + 28, size * 0.67);
+            ctx.lineTo(cx + 6, size * 0.94);
+            ctx.stroke();
+            ctx.restore();
+
+            const neckGrad = ctx.createLinearGradient(cx - 22, 0, cx + 22, 0);
+            neckGrad.addColorStop(0, '#cfcfcf');
+            neckGrad.addColorStop(0.55, '#8c8c8c');
+            neckGrad.addColorStop(1, '#404040');
+            ctx.fillStyle = neckGrad;
+            ctx.fillRect(cx - 20, size * 0.54, 40, size * 0.16);
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(cx - 46, size * 0.34);
+            ctx.quadraticCurveTo(cx - 47, size * 0.51, cx - 22, size * 0.59);
+            ctx.quadraticCurveTo(cx, size * 0.63, cx + 22, size * 0.59);
+            ctx.quadraticCurveTo(cx + 47, size * 0.51, cx + 46, size * 0.34);
+            ctx.quadraticCurveTo(cx + 46, size * 0.18, cx, size * 0.18);
+            ctx.quadraticCurveTo(cx - 46, size * 0.18, cx - 46, size * 0.34);
+            ctx.closePath();
+
+            const faceGrad = ctx.createLinearGradient(cx - 48, size * 0.25, cx + 46, size * 0.52);
+            faceGrad.addColorStop(0, '#ffffff');
+            faceGrad.addColorStop(0.45, '#d6d6d6');
+            faceGrad.addColorStop(0.78, '#7a7a7a');
+            faceGrad.addColorStop(1, '#383838');
+            ctx.fillStyle = faceGrad;
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.moveTo(cx - 49, size * 0.36);
+            ctx.quadraticCurveTo(cx - 56, size * 0.18, cx - 26, size * 0.12);
+            ctx.quadraticCurveTo(cx + 6, size * 0.08, cx + 38, size * 0.15);
+            ctx.quadraticCurveTo(cx + 55, size * 0.22, cx + 48, size * 0.37);
+            ctx.quadraticCurveTo(cx + 44, size * 0.25, cx + 18, size * 0.24);
+            ctx.quadraticCurveTo(cx - 14, size * 0.22, cx - 44, size * 0.28);
+            ctx.closePath();
+            const hairGrad = ctx.createLinearGradient(cx - 40, size * 0.1, cx + 40, size * 0.3);
+            hairGrad.addColorStop(0, '#6e6e6e');
+            hairGrad.addColorStop(0.5, '#2b2b2b');
+            hairGrad.addColorStop(1, '#121212');
+            ctx.fillStyle = hairGrad;
+            ctx.fill();
+
+            ctx.fillStyle = '#222222';
+            ctx.fillRect(cx - 30, size * 0.34, 20, 3.5);
+            ctx.fillRect(cx + 10, size * 0.34, 20, 3.5);
+            ctx.beginPath();
+            ctx.ellipse(cx - 20, size * 0.385, 6.5, 3.2, 0, 0, Math.PI * 2);
+            ctx.ellipse(cx + 20, size * 0.385, 6.5, 3.2, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.moveTo(cx - 2, size * 0.37);
+            ctx.lineTo(cx - 4, size * 0.46);
+            ctx.stroke();
+
+            ctx.strokeStyle = '#2e2e2e';
+            ctx.lineWidth = 2.6;
+            ctx.beginPath();
+            ctx.quadraticCurveTo(cx, size * 0.535, cx + 14, size * 0.515);
+            ctx.moveTo(cx - 14, size * 0.515);
+            ctx.quadraticCurveTo(cx, size * 0.535, cx + 14, size * 0.515);
+            ctx.stroke();
+            ctx.restore();
+
+            sampleImageToParticles(off);
+        }
+
+        function sampleImageToParticles(sourceCanvasOrImg) {
+            const sampleSize = 260;
+            const off = document.createElement('canvas');
+            off.width = sampleSize;
+            off.height = sampleSize;
+            const ctx = off.getContext('2d');
+
+            const srcW = sourceCanvasOrImg.width;
+            const srcH = sourceCanvasOrImg.height;
+            const minDim = Math.min(srcW, srcH);
+            const sx = (srcW - minDim) / 2;
+            const sy = (srcH - minDim) / 2;
+
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(0, 0, sampleSize, sampleSize);
+            ctx.drawImage(sourceCanvasOrImg, sx, sy, minDim, minDim, 0, 0, sampleSize, sampleSize);
+
+            const imgData = ctx.getImageData(0, 0, sampleSize, sampleSize).data;
+            const newParticles = [];
+
+            // Responsive Portrait Bounding Box for Phone & Desktop
+            const isMobile = width < 640;
+            const portraitHeight = isMobile
+                ? Math.min(width * 0.84, height * 0.46)
+                : Math.min(height * 0.62, width * 0.76, 480);
+            const portraitWidth = portraitHeight;
+            const offsetX = (width - portraitWidth) / 2;
+            const offsetY = (isMobile ? height * 0.41 : height * 0.42) - portraitHeight / 2;
+
+            const step = isMobile ? 3 : 2;
+
+            for (let y = 0; y < sampleSize; y += step) {
+                for (let x = 0; x < sampleSize; x += step) {
+                    const idx = (y * sampleSize + x) * 4;
+                    const r = imgData[idx];
+                    const g = imgData[idx + 1];
+                    const b = imgData[idx + 2];
+                    const a = imgData[idx + 3];
+
+                    if (a < 40) continue;
+
+                    let lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+                    lum = Math.pow(lum, 1.15);
+
+                    const nx = (x / sampleSize) * 2 - 1;
+                    const ny = (y / sampleSize) * 2 - 1;
+                    const distFromCenter = Math.sqrt(nx * nx + ny * ny);
+                    if (distFromCenter > 0.96) continue;
+                    const edgeFade = distFromCenter > 0.75 ? 1 - (distFromCenter - 0.75) / 0.21 : 1;
+
+                    if (lum * edgeFade < 0.09) continue;
+
+                    const targetX = offsetX + (x / sampleSize) * portraitWidth;
+                    const targetY = offsetY + (y / sampleSize) * portraitHeight;
+
+                    const angle = Math.random() * Math.PI * 2;
+                    const scatterDist = 140 + Math.random() * Math.max(width, height) * 0.55;
+
+                    newParticles.push({
+                        x: width / 2 + Math.cos(angle) * scatterDist,
+                        y: height / 2 + Math.sin(angle) * scatterDist,
+                        tx: targetX,
+                        ty: targetY,
+                        vx: 0,
+                        vy: 0,
+                        size: Math.max(0.85, lum * 2.15),
+                        alpha: Math.min(0.95, (0.25 + lum * 0.75) * edgeFade),
+                        ease: 0.045 + Math.random() * 0.045,
+                        phase: Math.random() * Math.PI * 2
+                    });
+                }
+            }
+
+            particles = newParticles;
+        }
+
+        function scatterParticles() {
+            isAssembled = false;
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+                const angle = Math.random() * Math.PI * 2;
+                const dist = 180 + Math.random() * Math.max(width, height) * 0.5;
+                p.x = width / 2 + Math.cos(angle) * dist;
+                p.y = height / 2 + Math.sin(angle) * dist;
+            }
+        }
+
+        function assembleParticles() {
+            isAssembled = true;
+        }
+
+        function renderParticles(now) {
+            portraitCtx.clearRect(0, 0, width, height);
+
+            const time = now * 0.002;
+
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+
+                if (isAssembled) {
+                    const shimmerX = Math.cos(time + p.phase) * 0.65;
+                    const shimmerY = Math.sin(time + p.phase) * 0.65;
+
+                    let destX = p.tx + shimmerX;
+                    let destY = p.ty + shimmerY;
+
+                    const dx = mouse.x - p.x;
+                    const dy = mouse.y - p.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < mouse.radius && dist > 0.1) {
+                        const force = (mouse.radius - dist) / mouse.radius;
+                        destX -= (dx / dist) * force * 26;
+                        destY -= (dy / dist) * force * 26;
+                    }
+
+                    p.x += (destX - p.x) * p.ease;
+                    p.y += (destY - p.y) * p.ease;
+                } else {
+                    p.x += Math.cos(time * 0.5 + p.phase) * 0.25;
+                    p.y += Math.sin(time * 0.5 + p.phase) * 0.25;
+                }
+
+                portraitCtx.fillStyle = `rgba(242, 242, 242, ${p.alpha})`;
+                portraitCtx.fillRect(p.x, p.y, p.size, p.size);
+            }
+
+            requestAnimationFrame(renderParticles);
+        }
+
+        // Copy Email Helper (with modern Clipboard API + fallback)
+        if (copyEmailBtn) {
+            copyEmailBtn.addEventListener('click', () => {
+                const email = 'godkrishna@gmail.com';
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(email).catch(() => {});
+                }
+                const tempInput = document.createElement('input');
+                tempInput.value = email;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                try {
+                    document.execCommand('copy');
+                } catch (_) {}
+                document.body.removeChild(tempInput);
+
+                if (copyEmailLabel) copyEmailLabel.textContent = 'Copied!';
+                showToast(`Copied ${email} to clipboard`);
+                setTimeout(() => {
+                    if (copyEmailLabel) copyEmailLabel.textContent = 'Copy Email Address';
+                }, 2500);
+            });
+        }
+
+        function showToast(message) {
+            if (!toastBanner) return;
+            toastBanner.textContent = message;
+            toastBanner.classList.remove('opacity-0', 'translate-y-4');
+            toastBanner.classList.add('opacity-100', 'translate-y-0');
+            setTimeout(() => {
+                toastBanner.classList.remove('opacity-100', 'translate-y-0');
+                toastBanner.classList.add('opacity-0', 'translate-y-4');
+            }, 2800);
+        }
+
+        // Window Resize Re-centering (Works for both custom and default portraits)
+        let resizeTimeout;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => {
+                resizeCanvases();
+                if (cachedCustomImg) {
+                    sampleImageToParticles(cachedCustomImg);
+                } else {
+                    buildDefaultStudioPortrait();
+                }
+                if (isAssembled) assembleParticles();
+            }, 200);
+        });
+
+        // =========================================================================
+        // INITIALIZE ON PAGE LOAD
+        // =========================================================================
+        window.addEventListener('load', () => {
+            if (CUSTOM_PORTRAIT_URL) {
+                const customImg = new Image();
+                customImg.onload = () => {
+                    cachedCustomImg = customImg;
+                    sampleImageToParticles(customImg);
+                    requestAnimationFrame(renderParticles);
+                    runIntroSequence();
+                };
+                customImg.onerror = () => {
+                    cachedCustomImg = null;
+                    buildDefaultStudioPortrait();
+                    requestAnimationFrame(renderParticles);
+                    runIntroSequence();
+                };
+                customImg.src = CUSTOM_PORTRAIT_URL;
+            } else {
+                buildDefaultStudioPortrait();
+                requestAnimationFrame(renderParticles);
+                runIntroSequence();
+            }
+        });
+    </script>
+</body>
+
+</html>
