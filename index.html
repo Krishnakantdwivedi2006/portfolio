@@ -6,16 +6,56 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>KRISHNA KANT DWIVEDI — Developer Portfolio</title>
 
-    <!-- Google Fonts: Montserrat (800/900) for Heavy Metallic Display + Inter for Minimal Editorial UI -->
-<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+    <!-- Primary SEO Meta Tags -->
+    <meta name="description"
+        content="Full-Stack JavaScript & React Native Developer based in Indore, India. Building scalable web apps, mobile platforms, and interactive digital experiences." />
+    <meta name="keywords"
+        content="Krishna Kant Dwivedi, Developer Portfolio, Full-Stack Developer, React Native, Node.js, Express, PostgreSQL, MongoDB, Indore" />
+    <meta name="author" content="Krishna Kant Dwivedi" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#040404" />
 
+    <!-- Open Graph / WhatsApp / LinkedIn / Facebook / Discord -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Krishna Kant Dwivedi" />
+    <meta property="og:url" content="https://your-portfolio-url.com/" />
+    <meta property="og:title" content="KRISHNA KANT DWIVEDI — Developer Portfolio" />
+    <meta property="og:description"
+        content="Full-Stack JavaScript & React Native Developer. Explore projects, architecture, and interactive work." />
+    <!-- Cloudinary auto-converts AVIF to 1200x630 JPG for universal WhatsApp/social preview compatibility -->
+    <meta property="og:image"
+        content="https://res.cloudinary.com/dcsqj5jci/image/upload/f_jpg,q_auto,w_1200,h_630,c_fill,g_face/v1798096515/krishna.avif" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Krishna Kant Dwivedi — Developer Portfolio Cover" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://your-portfolio-url.com/" />
+    <meta name="twitter:title" content="KRISHNA KANT DWIVEDI — Developer Portfolio" />
+    <meta name="twitter:description"
+        content="Full-Stack JavaScript & React Native Developer. Explore projects, architecture, and interactive work." />
+    <meta name="twitter:image"
+        content="https://res.cloudinary.com/dcsqj5jci/image/upload/f_jpg,q_auto,w_1200,h_630,c_fill,g_face/v1798096515/krishna.avif" />
+
+    <!-- Favicon -->
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon"
+        href="https://res.cloudinary.com/dcsqj5jci/image/upload/f_png,w_180,h_180,c_fill,g_face/v1798096515/krishna.avif">
+
+    <!-- Advanced Preconnect & Preload for Instant Loading -->
+    <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
+    <link rel="dns-prefetch" href="https://res.cloudinary.com">
+    <link rel="preload" as="image" href="https://res.cloudinary.com/dcsqj5jci/image/upload/v1798096515/krishna.avif"
+        type="image/avif" fetchpriority="high" crossorigin="anonymous">
+
+    <!-- Google Fonts: Montserrat (800/900) for Heavy Metallic Display + Inter for Minimal Editorial UI -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@700;800;900&display=swap"
         rel="stylesheet">
-
-        
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -37,7 +77,6 @@
             }
         }
     </script>
-
 
     <style>
         /* Base Dark Editorial Styling */
@@ -147,7 +186,6 @@
         }
 
         #kinetic-headline {
-            /* Compact size during intro so "KRISHNA KANT" fits cleanly on mobile & laptop */
             font-size: clamp(1.65rem, 7.6vw, 6.8rem);
             letter-spacing: clamp(0.01em, 0.35vw, 0.08em);
             line-height: 0.95;
@@ -159,7 +197,6 @@
         }
 
         #kinetic-headline.is-portfolio {
-            /* Larger, bold display size once morphed into "PORTFOLIO" */
             font-size: clamp(2.55rem, 12.2vw, 10.5rem);
             letter-spacing: clamp(0.02em, 0.45vw, 0.09em);
         }
@@ -241,7 +278,7 @@
                 <a href="#about" class="hover:text-white transition">ABOUT</a>
                 <a href="#services" class="hover:text-white transition">SERVICES</a>
                 <a href="#projects" class="hover:text-white transition">PROJECTS</a>
-                <a href="#stack" class="hover:text-white transition">STACK</a>
+                <a href="#stack" class="hover:text-white transition">Services</a>
                 <a href="#contact" class="hover:text-white transition">CONTACT</a>
             </nav>
 
@@ -295,14 +332,6 @@
                         <span class="font-semibold text-white">React Native</span>
                         <span class="text-neutral-400 font-light">&amp; Full-Stack Developer</span>
                     </div>
-
-                    <!-- Right Minimal Contact Link -->
-                    <a href="#contact"
-                        class="hidden sm:inline-flex group items-center space-x-1.5 text-xs sm:text-sm text-neutral-300 hover:text-white transition font-normal">
-                        <span>Contact</span>
-                        <span
-                            class="inline-block transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 text-neutral-400 group-hover:text-white">↗</span>
-                    </a>
                 </div>
 
             </div>
@@ -314,14 +343,14 @@
 
             <!-- Left Interactive Studio Controls -->
             <div class="flex items-center space-x-2.5">
-                <button id="replay-intro-btn" type="button"
+                <!-- <button id="replay-intro-btn" type="button"
                     class="inline-flex items-center space-x-1.5 px-3 sm:px-3.5 py-2 rounded-full bg-white/[0.05] hover:bg-white/[0.12] border border-white/10 text-[11px] font-medium tracking-wider text-neutral-300 hover:text-white transition backdrop-blur-md">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round"
                             d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
                     </svg>
                     <span>Replay Intro</span>
-                </button>
+                </button> -->
             </div>
 
             <!-- Right Subtle Scroll Cue (Visible on both Mobile & Desktop) -->
@@ -425,7 +454,8 @@
                     <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed">
                         Dual React Native CLI Android applications paired with a unified Node/Express/MongoDB backend
                         and Admin Portal for on-demand agricultural machinery booking. Integrated live Google Maps
-                        tracking, Razorpay payments, Firebase Cloud Messaging, and Twilio OTP authentication.
+                        tracking, Razorpay payments, CashFree RPDV, Firebase Cloud Messaging, and Twilio OTP
+                        authentication.
                     </p>
                     <div class="flex flex-wrap gap-1.5 sm:gap-2 pt-1.5">
                         <span
@@ -458,7 +488,7 @@
                     <div class="flex items-baseline space-x-3">
                         <span class="text-xs font-mono text-neutral-500 shrink-0">02</span>
                         <h3 class="font-display font-bold text-lg sm:text-2xl text-white tracking-tight">
-                            PrintEase — Smart Photocopy &amp; Print SaaS
+                            QuickPrint — Smart Photocopy &amp; Print SaaS
                         </h3>
                     </div>
                     <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed">
@@ -483,9 +513,9 @@
                     </div>
                 </div>
                 <div class="flex items-center space-x-4 shrink-0 pt-1 md:pt-0">
-                    <a href="#contact"
+                    <a href="https://quick-print-frontend.vercel.app" target="_blank" rel="noopener noreferrer"
                         class="w-full sm:w-auto justify-center inline-flex items-center space-x-2 text-xs font-medium uppercase tracking-widest text-white border border-white/20 hover:bg-white hover:text-black px-5 py-3 rounded-full transition">
-                        <span>Case Study</span>
+                        <span>Explore</span>
                         <span>↗</span>
                     </a>
                 </div>
@@ -641,7 +671,7 @@
         <div
             class="mt-14 sm:mt-20 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-500 gap-3 text-center sm:text-left">
             <div>© 2026 KRISHNA KANT DWIVEDI. All rights reserved.</div>
-            <div class="tracking-widest uppercase text-[10px]">Crafted for GitHub Pages</div>
+            <div class="tracking-widest uppercase text-[10px]">Designed by krishna kant dwivedi</div>
         </div>
     </footer>
 
@@ -651,7 +681,7 @@
        2. Kinetic Typography Reveal (KRISHNAKANT -> PORTFOLIO Character Morph)
        3. Interactive Monochrome Halftone Particle Portrait (with Photo Upload!)
        ===================================================================== -->
-   <script>
+    <script>
         /**
          * =========================================================================
          * OPTIONAL HARDCODED PHOTO FOR GITHUB PAGES:
@@ -661,7 +691,32 @@
          * 2. Set CUSTOM_PORTRAIT_URL below!
          * =========================================================================
          */
-        const CUSTOM_PORTRAIT_URL = './assets/krishna.png';
+        const CUSTOM_PORTRAIT_URL = './assets/krishna.avif';
+        const CDN_PORTRAIT_URL = 'https://res.cloudinary.com/dcsqj5jci/image/upload/v1798096515/krishna.avif';
+
+        function startPortrait(img = null) {
+            if (img) {
+                cachedCustomImg = img;
+                sampleImageToParticles(img);
+            } else {
+                cachedCustomImg = null;
+                buildDefaultStudioPortrait();
+            }
+            requestAnimationFrame(renderParticles);
+            runIntroSequence();
+        }
+
+        function loadImageWithCORS(url) {
+            return new Promise((resolve, reject) => {
+                if (!url) return reject(new Error('Empty URL'));
+                const img = new Image();
+                img.crossOrigin = 'anonymous';
+                img.decoding = 'async';
+                img.onload = () => resolve(img);
+                img.onerror = () => reject(new Error(`Failed to load: ${url}`));
+                img.src = url;
+            });
+        }
 
         // DOM Elements
         const introCanvas = document.getElementById('intro-vector-canvas');
@@ -1285,7 +1340,7 @@
             copyEmailBtn.addEventListener('click', () => {
                 const email = 'godkrishna@gmail.com';
                 if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(email).catch(() => {});
+                    navigator.clipboard.writeText(email).catch(() => { });
                 }
                 const tempInput = document.createElement('input');
                 tempInput.value = email;
@@ -1293,7 +1348,7 @@
                 tempInput.select();
                 try {
                     document.execCommand('copy');
-                } catch (_) {}
+                } catch (_) { }
                 document.body.removeChild(tempInput);
 
                 if (copyEmailLabel) copyEmailLabel.textContent = 'Copied!';
@@ -1333,26 +1388,21 @@
         // =========================================================================
         // INITIALIZE ON PAGE LOAD
         // =========================================================================
-        window.addEventListener('load', () => {
-            if (CUSTOM_PORTRAIT_URL) {
-                const customImg = new Image();
-                customImg.onload = () => {
-                    cachedCustomImg = customImg;
-                    sampleImageToParticles(customImg);
-                    requestAnimationFrame(renderParticles);
-                    runIntroSequence();
-                };
-                customImg.onerror = () => {
-                    cachedCustomImg = null;
-                    buildDefaultStudioPortrait();
-                    requestAnimationFrame(renderParticles);
-                    runIntroSequence();
-                };
-                customImg.src = CUSTOM_PORTRAIT_URL;
-            } else {
-                buildDefaultStudioPortrait();
-                requestAnimationFrame(renderParticles);
-                runIntroSequence();
+
+        window.addEventListener('load', async () => {
+            try {
+                // 1. Try Cloudinary CDN first (already preloaded in <head>)
+                const cdnImg = await loadImageWithCORS(CDN_PORTRAIT_URL);
+                startPortrait(cdnImg);
+            } catch {
+                try {
+                    // 2. If CDN fails, try CUSTOM_PORTRAIT_URL
+                    const customImg = await loadImageWithCORS(CUSTOM_PORTRAIT_URL);
+                    startPortrait(customImg);
+                } catch {
+                    // 3. If both fail or CUSTOM_PORTRAIT_URL is empty, render fallback
+                    startPortrait(null);
+                }
             }
         });
     </script>
